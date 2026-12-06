@@ -33,6 +33,8 @@ require_once __DIR__ . '/../layouts/header.php';
                         id="username" 
                         class="form-input" 
                         placeholder="Masukkan username Anda" 
+                        maxlength="50"
+                        value="<?= htmlspecialchars($oldUsername ?? '', ENT_QUOTES, 'UTF-8') ?>"
                         required 
                         autofocus
                     >
@@ -67,20 +69,59 @@ require_once __DIR__ . '/../layouts/header.php';
                 <span>Masuk ke Sistem</span>
                 <i class="fa-solid fa-arrow-right"></i>
             </button>
+            <div id="login-inline-error" class="alert alert-danger" style="display: none; margin-top: 1rem; margin-bottom: 0;" role="alert">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="login-inline-error-text"></span>
+            </div>
         </form>
 
-        <div class="demo-accounts">
-            <div class="demo-title"><i class="fa-solid fa-bolt" style="color: #f59e0b;"></i> Klik Akun Demo Pengujian</div>
-            <div class="demo-pills">
-                <button type="button" class="demo-pill" onclick="fillDemo('stefanus_admin', 'admin123')">
-                    <span class="demo-role"><i class="fa-solid fa-user-shield"></i> Admin</span>
-                    <span class="demo-user">stefanus_admin</span>
-                </button>
-                <button type="button" class="demo-pill" onclick="fillDemo('fatih_kasir', 'kasir123')">
-                    <span class="demo-role"><i class="fa-solid fa-user-tag"></i> Kasir</span>
-                    <span class="demo-user">fatih_kasir</span>
-                </button>
-            </div>
+        <script>
+        document.getElementById('form-login')?.addEventListener('submit', function(e) {
+            const userEl = document.getElementById('username');
+            const passEl = document.getElementById('password');
+            const errBox = document.getElementById('login-inline-error');
+            const errText = document.getElementById('login-inline-error-text');
+            const uVal = (userEl.value || '').trim();
+            const pVal = (passEl.value || '').trim();
+
+            userEl.style.borderColor = '';
+            passEl.style.borderColor = '';
+            errBox.style.display = 'none';
+
+            if (!uVal) {
+                e.preventDefault();
+                userEl.style.borderColor = '#ef4444';
+                errText.textContent = 'Username wajib diisi dan tidak boleh hanya berupa spasi kosong!';
+                errBox.style.display = 'flex';
+                userEl.focus();
+                return;
+            }
+            if (uVal.length > 50) {
+                e.preventDefault();
+                userEl.style.borderColor = '#ef4444';
+                errText.textContent = 'Username maksimal 50 karakter!';
+                errBox.style.display = 'flex';
+                userEl.focus();
+                return;
+            }
+            if (!pVal) {
+                e.preventDefault();
+                passEl.style.borderColor = '#ef4444';
+                errText.textContent = 'Kata sandi wajib diisi!';
+                errBox.style.display = 'flex';
+                passEl.focus();
+            }
+        });
+        </script>
+
+        <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px dashed var(--border); text-align: center;">
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.65rem;">
+                Belum punya akun kasir atau admin?
+            </p>
+            <a href="/register" class="btn-outline" style="width: 100%; justify-content: center;">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Buat Akun Baru</span>
+            </a>
         </div>
     </div>
 </div>

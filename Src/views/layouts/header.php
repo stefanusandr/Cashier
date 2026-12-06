@@ -14,9 +14,11 @@ $isLoggedIn = SessionManager::isLoggedIn();
 </head>
 <body>
 
-<?php if ($isLoggedIn): ?>
+<?php if ($isLoggedIn):
+    $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+?>
 <header class="navbar">
-    <div style="display: flex; align-items: center;">
+    <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
         <a href="/dashboard" class="nav-brand">
             <div class="nav-logo-badge">
                 <i class="fa-solid fa-cash-register"></i>
@@ -27,6 +29,23 @@ $isLoggedIn = SessionManager::isLoggedIn();
             <i class="fa-solid fa-store" style="color: var(--primary);"></i>
             <span><?= htmlspecialchars($user['store_name']) ?></span>
         </div>
+        <nav style="display: flex; align-items: center; gap: 0.35rem; margin-left: 0.5rem;">
+            <a href="/dashboard" class="nav-link-pill <?= $currentPath === '/dashboard' ? 'active' : '' ?>">
+                <i class="fa-solid fa-gauge"></i> Dashboard
+            </a>
+            <a href="/pos" class="nav-link-pill <?= strpos($currentPath, '/pos') === 0 ? 'active' : '' ?>">
+                <i class="fa-solid fa-cart-shopping"></i> Kasir POS
+            </a>
+            <a href="/items" class="nav-link-pill <?= strpos($currentPath, '/items') === 0 ? 'active' : '' ?>">
+                <i class="fa-solid fa-boxes-stacked"></i> Produk &amp; Stok
+            </a>
+            <a href="/orders" class="nav-link-pill <?= strpos($currentPath, '/orders') === 0 ? 'active' : '' ?>">
+                <i class="fa-solid fa-clock-rotate-left"></i> Riwayat
+            </a>
+            <a href="/ai" class="nav-link-pill <?= strpos($currentPath, '/ai') === 0 ? 'active' : '' ?>">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> AI Insights
+            </a>
+        </nav>
     </div>
 
     <div class="nav-user-menu">

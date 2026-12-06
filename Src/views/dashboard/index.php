@@ -113,7 +113,7 @@ require_once __DIR__ . '/../layouts/header.php';
         <!-- Panel Aksi Cepat / Modul Sprint -->
         <div class="card">
             <div class="card-header">
-                <h2 class="card-title"><i class="fa-solid fa-compass"></i> Menu & Sprint Navigasi</h2>
+                <h2 class="card-title"><i class="fa-solid fa-compass"></i> Menu &amp; Sprint Navigasi</h2>
             </div>
             <div class="card-body">
                 <div class="action-grid">
@@ -123,7 +123,7 @@ require_once __DIR__ . '/../layouts/header.php';
                         </div>
                         <div>
                             <div>Kasir / Layar POS</div>
-                            <small style="color: var(--text-muted); font-size: 0.75rem;">Fokus Sprint 2 (Order & Payment)</small>
+                            <small style="color: var(--text-muted); font-size: 0.75rem;">Sprint 2 (Transaksi, Pembayaran &amp; Struk PDF)</small>
                         </div>
                     </a>
 
@@ -132,14 +132,34 @@ require_once __DIR__ . '/../layouts/header.php';
                             <i class="fa-solid fa-boxes-stacked"></i>
                         </div>
                         <div>
-                            <div>Katalog Produk & Stok</div>
-                            <small style="color: var(--text-muted); font-size: 0.75rem;">Fokus Sprint 3 (Master Data)</small>
+                            <div>Katalog Produk &amp; Stok</div>
+                            <small style="color: var(--text-muted); font-size: 0.75rem;">Sprint 3 Minggu 11 (Master Data &amp; Restock)</small>
                         </div>
                     </a>
 
-                    <div style="background: #f1f5f9; padding: 1rem; border-radius: var(--radius-sm); font-size: 0.8rem; color: #475569; margin-top: 0.5rem;">
-                        <strong><i class="fa-solid fa-circle-check" style="color: #10b981;"></i> Status Sprint 1:</strong>
-                        <p style="margin-top: 0.25rem;">Autentikasi (IMK - Code - Database) telah berstatus <strong>Done</strong>. Kredensial dienkripsi dengan BCrypt dan sesi login berhasil diverifikasi.</p>
+                    <a href="/orders" class="action-btn">
+                        <div class="action-icon" style="color: #7c3aed;">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <div>
+                            <div>Riwayat Transaksi &amp; Omzet</div>
+                            <small style="color: var(--text-muted); font-size: 0.75rem;">Sprint 3 Minggu 11 (Rekap &amp; Cetak Ulang PDF)</small>
+                        </div>
+                    </a>
+
+                    <a href="/ai" class="action-btn">
+                        <div class="action-icon" style="color: #4f46e5;">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div>
+                            <div>SmartKasir AI Insights</div>
+                            <small style="color: var(--text-muted); font-size: 0.75rem;">Prediksi Restock, Jam Sibuk &amp; Asisten AI</small>
+                        </div>
+                    </a>
+
+                    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; padding: 1rem; border-radius: var(--radius-sm); font-size: 0.8rem; color: #065f46; margin-top: 0.5rem;">
+                        <strong><i class="fa-solid fa-circle-check" style="color: #10b981;"></i> Status Progres (Minggu 11):</strong>
+                        <p style="margin-top: 0.25rem;">Sprint 1 (Auth), Week 9 (Defensive Coding), Sprint 2 (POS &amp; Struk PDF), dan fitur Master Data Produk serta Riwayat Transaksi (Minggu 11) telah aktif dan terintegrasi.</p>
                     </div>
                 </div>
             </div>

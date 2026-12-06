@@ -25,17 +25,6 @@ function togglePasswordVisibility(fieldId, iconId) {
         icon.classList.add('fa-eye');
     }
 }
-
-// Quick Auto-fill for Testing Demo Credentials
-function fillDemo(username, password) {
-    const userInput = document.getElementById('username');
-    const passInput = document.getElementById('password');
-    if (userInput && passInput) {
-        userInput.value = username;
-        passInput.value = password;
-        userInput.focus();
-    }
-}
 </script>
 </body>
 </html>

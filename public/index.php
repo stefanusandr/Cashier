@@ -44,6 +44,7 @@ use SmartKasir\Controllers\AuthController;
 use SmartKasir\Controllers\DashboardController;
 use SmartKasir\Controllers\POSController;
 use SmartKasir\Controllers\ItemController;
+use SmartKasir\Controllers\AIController;
 
 // 3. Simple Front Controller Router
 $requestMethod = $_SERVER['REQUEST_METHOD'];
@@ -57,6 +58,15 @@ switch ($uri) {
             $controller->processLogin();
         } else {
             $controller->showLoginForm();
+        }
+        break;
+
+    case '/register':
+        $controller = new AuthController();
+        if ($requestMethod === 'POST') {
+            $controller->processRegister();
+        } else {
+            $controller->showRegisterForm();
         }
         break;
 
@@ -80,9 +90,64 @@ switch ($uri) {
         $controller->searchItem();
         break;
 
+    case '/pos/checkout':
+        $controller = new POSController();
+        $controller->checkout();
+        break;
+
+    case '/pos/receipt':
+        $controller = new POSController();
+        $controller->receipt();
+        break;
+
+    case '/pos/ai-recommend':
+        $controller = new AIController();
+        $controller->recommend();
+        break;
+
+    case '/ai':
+        $controller = new AIController();
+        $controller->index();
+        break;
+
+    case '/ai/ask':
+        $controller = new AIController();
+        $controller->ask();
+        break;
+
+    case '/orders':
+        $controller = new POSController();
+        $controller->history();
+        break;
+
+    case '/orders/detail':
+        $controller = new POSController();
+        $controller->orderDetail();
+        break;
+
     case '/items':
         $controller = new ItemController();
         $controller->index();
+        break;
+
+    case '/items/store':
+        $controller = new ItemController();
+        $controller->store();
+        break;
+
+    case '/items/update':
+        $controller = new ItemController();
+        $controller->update();
+        break;
+
+    case '/items/adjust-stock':
+        $controller = new ItemController();
+        $controller->adjustStock();
+        break;
+
+    case '/items/delete':
+        $controller = new ItemController();
+        $controller->delete();
         break;
 
     default:

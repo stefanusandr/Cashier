@@ -171,4 +171,27 @@ class StockLog
         }
         return $logs;
     }
+
+    public static function getRecent(int $limit = 15): array
+    {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare("SELECT * FROM stock_logs ORDER BY log_id DESC LIMIT ?");
+        $stmt->bindValue(1, $limit, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $logs = [];
+        while ($row = $stmt->fetch()) {
+            $logs[] = new self(
+                (int)$row['log_id'],
+                $row['item_code'],
+                (int)$row['change_qty'],
+                (int)$row['previous_stock'],
+                (int)$row['current_stock'],
+                $row['type'],
+                $row['reference_id'] ?? null,
+                $row['created_at'] ?? null
+            );
+        }
+        return $logs;
+    }
 }
