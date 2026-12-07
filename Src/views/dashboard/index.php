@@ -11,19 +11,19 @@ require_once __DIR__ . '/../layouts/header.php';
     <?php endif; ?>
 
     <!-- Hero Banner -->
-    <div class="dashboard-hero">
-        <div>
-            <h1 class="hero-greeting">Halo, <?= htmlspecialchars($user['full_name']) ?>!</h1>
-            <p class="hero-subtitle">
-                Anda masuk sebagai <strong><?= htmlspecialchars($user['role']) ?></strong> di <strong><?= htmlspecialchars($user['store_name']) ?></strong>.
-            </p>
+    <header class="page-hero">
+        <div class="page-hero-main">
+            <span class="page-hero-icon"><i class="fa-solid fa-gauge"></i></span>
+            <div>
+                <h1>Halo, <?= htmlspecialchars($user['full_name']) ?>!</h1>
+                <p>Anda masuk sebagai <strong><?= htmlspecialchars($user['role']) ?></strong> di <strong><?= htmlspecialchars($user['store_name']) ?></strong>.</p>
+            </div>
         </div>
-        <div>
-            <span class="hero-badge-driver">
-                <i class="fa-solid fa-database"></i> DB: <?= strtoupper($activeDriver) ?>
-            </span>
+        <div class="page-hero-actions">
+            <span class="page-hero-badge"><i class="fa-solid fa-database"></i> DB: <?= strtoupper($activeDriver) ?></span>
+            <a href="/pos" class="btn-primary"><i class="fa-solid fa-cart-shopping"></i> Buka Kasir</a>
         </div>
-    </div>
+    </header>
 
     <!-- Metrics Cards -->
     <div class="metrics-grid">
@@ -62,7 +62,7 @@ require_once __DIR__ . '/../layouts/header.php';
                 <i class="fa-solid fa-shield-halved"></i>
             </div>
             <div>
-                <div class="metric-val">Aktif</div>
+                <div class="metric-val is-sm">Aktif</div>
                 <div class="metric-label">Sesi Autentikasi (Sprint 1)</div>
             </div>
         </div>
@@ -71,10 +71,13 @@ require_once __DIR__ . '/../layouts/header.php';
     <!-- Dashboard Content Grid -->
     <div class="dashboard-grid">
         <!-- Riwayat Transaksi Terbaru -->
-        <div class="card">
+        <section class="card">
             <div class="card-header">
-                <h2 class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Transaksi Terkini</h2>
-                <span style="font-size: 0.8rem; color: var(--text-muted);">Data Sampel Sistem</span>
+                <div>
+                    <h2 class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Transaksi Terbaru</h2>
+                    <p class="card-sub">Ringkasan aktivitas penjualan terbaru</p>
+                </div>
+                <a href="/orders" class="btn-outline">Lihat semua <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="table-responsive">
                 <table class="pos-table">
@@ -89,17 +92,13 @@ require_once __DIR__ . '/../layouts/header.php';
                     </thead>
                     <tbody>
                         <?php if (empty($orders)): ?>
-                            <tr>
-                                <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">
-                                    Belum ada transaksi tercatat.
-                                </td>
-                            </tr>
+                            <tr><td colspan="5" class="cell-empty">Belum ada transaksi tercatat.</td></tr>
                         <?php else: ?>
                             <?php foreach ($orders as $ord): ?>
                                 <tr>
-                                    <td><strong style="color: var(--primary);"><?= htmlspecialchars($ord->getOrderId()) ?></strong></td>
-                                    <td><?= htmlspecialchars($ord->getOrderDate()) ?></td>
-                                    <td>Rp <?= number_format($ord->getTotalAmount(), 0, ',', '.') ?></td>
+                                    <td><span class="id-chip"><?= htmlspecialchars($ord->getOrderId()) ?></span></td>
+                                    <td><span class="cell-time"><?= htmlspecialchars($ord->getOrderDate()) ?></span></td>
+                                    <td class="cell-strong">Rp <?= number_format($ord->getTotalAmount(), 0, ',', '.') ?></td>
                                     <td>Rp <?= number_format($ord->getPaidAmount(), 0, ',', '.') ?></td>
                                     <td>Rp <?= number_format($ord->getChangeAmount(), 0, ',', '.') ?></td>
                                 </tr>
@@ -108,10 +107,10 @@ require_once __DIR__ . '/../layouts/header.php';
                     </tbody>
                 </table>
             </div>
-        </div>
+        </section>
 
         <!-- Panel Aksi Cepat / Modul Sprint -->
-        <div class="card">
+        <section class="card">
             <div class="card-header">
                 <h2 class="card-title"><i class="fa-solid fa-compass"></i> Menu &amp; Sprint Navigasi</h2>
             </div>
@@ -123,7 +122,7 @@ require_once __DIR__ . '/../layouts/header.php';
                         </div>
                         <div>
                             <div>Kasir / Layar POS</div>
-                            <small style="color: var(--text-muted); font-size: 0.75rem;">Sprint 2 (Transaksi, Pembayaran &amp; Struk PDF)</small>
+                            <small>Sprint 2 (Transaksi, Pembayaran &amp; Struk PDF)</small>
                         </div>
                     </a>
 
@@ -133,7 +132,7 @@ require_once __DIR__ . '/../layouts/header.php';
                         </div>
                         <div>
                             <div>Katalog Produk &amp; Stok</div>
-                            <small style="color: var(--text-muted); font-size: 0.75rem;">Sprint 3 Minggu 11 (Master Data &amp; Restock)</small>
+                            <small>Sprint 3 Minggu 11 (Master Data &amp; Restock)</small>
                         </div>
                     </a>
 
@@ -143,27 +142,27 @@ require_once __DIR__ . '/../layouts/header.php';
                         </div>
                         <div>
                             <div>Riwayat Transaksi &amp; Omzet</div>
-                            <small style="color: var(--text-muted); font-size: 0.75rem;">Sprint 3 Minggu 11 (Rekap &amp; Cetak Ulang PDF)</small>
+                            <small>Sprint 3 Minggu 11 (Rekap &amp; Cetak Ulang PDF)</small>
                         </div>
                     </a>
 
                     <a href="/ai" class="action-btn">
-                        <div class="action-icon" style="color: var(--primary);">
+                        <div class="action-icon" style="color: var(--primary-text);">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
                         </div>
                         <div>
                             <div>SmartKasir AI Insights</div>
-                            <small style="color: var(--text-muted); font-size: 0.75rem;">Prediksi Restock, Jam Sibuk &amp; Asisten AI</small>
+                            <small>Prediksi Restock, Jam Sibuk &amp; Asisten AI</small>
                         </div>
                     </a>
 
-                    <div style="background: var(--success-light); border: 1px solid var(--success-border); padding: 1rem; border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--success-text); margin-top: 0.5rem;">
-                        <strong><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> Status Progres (Minggu 11):</strong>
-                        <p style="margin-top: 0.25rem;">Sprint 1 (Auth), Week 9 (Defensive Coding), Sprint 2 (POS &amp; Struk PDF), dan fitur Master Data Produk serta Riwayat Transaksi (Minggu 11) telah aktif dan terintegrasi.</p>
+                    <div class="note-box">
+                        <strong><i class="fa-solid fa-circle-check"></i> Status Progres (Minggu 11)</strong>
+                        <p>Sprint 1 (Auth), Week 9 (Defensive Coding), Sprint 2 (POS &amp; Struk PDF), dan fitur Master Data Produk serta Riwayat Transaksi (Minggu 11) telah aktif dan terintegrasi.</p>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
 </main>
 

@@ -63,10 +63,10 @@ $oldRole = $oldReg['role'] ?? 'CASHIER';
                         required
                     >
                 </div>
-                <small style="color: var(--text-muted); font-size: 0.72rem;">3–50 karakter, hanya huruf, angka, dan garis bawah (_).</small>
+                <small class="form-hint">3–50 karakter, hanya huruf, angka, dan garis bawah (_).</small>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1.25fr 1fr; gap: 0.75rem;">
+            <div class="form-row-2" style="grid-template-columns: 1.25fr 1fr;">
                 <div class="form-group">
                     <label for="reg-store" class="form-label">Cabang Toko</label>
                     <select name="store_id" id="reg-store" class="form-input form-input-plain" required>
@@ -142,7 +142,7 @@ $oldRole = $oldReg['role'] ?? 'CASHIER';
 
         <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--border); text-align: center;">
             <span style="font-size: 0.85rem; color: var(--text-muted);">Sudah punya akun?</span>
-            <a href="/login" style="font-size: 0.85rem; font-weight: 700; color: var(--primary); text-decoration: none; margin-left: 0.25rem;">
+            <a href="/login" class="link-accent">
                 Masuk ke Sistem
             </a>
         </div>

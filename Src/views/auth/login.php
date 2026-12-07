@@ -114,11 +114,11 @@ require_once __DIR__ . '/../layouts/header.php';
         });
         </script>
 
-        <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px dashed var(--border); text-align: center;">
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.65rem;">
+        <div class="auth-divider">
+            <p>
                 Belum punya akun kasir atau admin?
             </p>
-            <a href="/register" class="btn-outline" style="width: 100%; justify-content: center;">
+            <a href="/register" class="btn-outline">
                 <i class="fa-solid fa-user-plus"></i>
                 <span>Buat Akun Baru</span>
             </a>

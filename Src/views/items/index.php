@@ -13,19 +13,18 @@ foreach ($items as $it) {
 }
 ?>
 <main class="main-container">
-    <div class="page-head-bar">
-        <div>
-            <h1 style="font-size: 1.45rem; font-weight: 800; color: var(--text-main);">
-                <i class="fa-solid fa-boxes-stacked" style="color: var(--primary);"></i> Manajemen Produk &amp; Stok
-            </h1>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">
-                Kelola katalog barang, harga jual, batas stok minimum, serta pantau riwayat mutasi stok (Sprint 3 - Minggu 11).
-            </p>
+    <header class="page-hero">
+        <div class="page-hero-main">
+            <span class="page-hero-icon"><i class="fa-solid fa-boxes-stacked"></i></span>
+            <div>
+                <h1>Manajemen Produk &amp; Stok</h1>
+                <p>Kelola katalog barang, harga jual, batas stok minimum, serta pantau riwayat mutasi stok (Sprint 3 - Minggu 11).</p>
+            </div>
         </div>
-        <a href="/pos" class="btn-outline">
-            <i class="fa-solid fa-cart-shopping"></i> Buka Layar POS
-        </a>
-    </div>
+        <div class="page-hero-actions">
+            <a href="/pos" class="btn-outline"><i class="fa-solid fa-cart-shopping"></i> Buka Layar POS</a>
+        </div>
+    </header>
 
     <?php if (!empty($flash)): ?>
         <div class="alert alert-<?= htmlspecialchars($flash['type']) ?>" role="alert">
@@ -55,7 +54,7 @@ foreach ($items as $it) {
     <?php endif; ?>
 
     <!-- Ringkasan Stok -->
-    <div class="metrics-grid" style="margin-bottom: 1.5rem;">
+    <div class="metrics-grid">
         <div class="metric-card">
             <div class="metric-icon-box icon-blue"><i class="fa-solid fa-cubes"></i></div>
             <div>
@@ -71,7 +70,7 @@ foreach ($items as $it) {
             </div>
         </div>
         <div class="metric-card">
-            <div class="metric-icon-box" style="background: var(--danger-light); color: var(--danger);"><i class="fa-solid fa-ban"></i></div>
+            <div class="metric-icon-box icon-red"><i class="fa-solid fa-ban"></i></div>
             <div>
                 <div class="metric-val"><?= $outOfStockCount ?></div>
                 <div class="metric-label">Stok Kosong / Habis</div>
@@ -84,7 +83,7 @@ foreach ($items as $it) {
         <!-- Form Tambah Produk Baru (Week 9 Defensive IMK) -->
         <section class="card">
             <div class="card-header">
-                <h2 class="card-title"><i class="fa-solid fa-plus-circle"></i> Tambah Produk Baru</h2>
+                <h2 class="card-title"><i class="fa-solid fa-plus"></i> Tambah Produk Baru</h2>
             </div>
             <div class="card-body">
                 <form action="/items/store" method="POST" id="form-add-item" novalidate autocomplete="off">
@@ -98,7 +97,7 @@ foreach ($items as $it) {
                         <input type="text" name="item_code" id="add-item-code" class="form-input form-input-plain"
                             placeholder="Contoh: BRG006" maxlength="30"
                             value="<?= htmlspecialchars($oldForm['item_code'] ?? '', ENT_QUOTES) ?>" required>
-                        <small style="color: var(--text-muted); font-size: 0.72rem;">Hanya huruf, angka, garis bawah (_), dan hubung (-).</small>
+                        <small class="form-hint">Hanya huruf, angka, garis bawah (_), dan hubung (-).</small>
                     </div>
 
                     <div class="form-group">
@@ -108,7 +107,7 @@ foreach ($items as $it) {
                             value="<?= htmlspecialchars($oldForm['item_name'] ?? '', ENT_QUOTES) ?>" required>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                    <div class="form-row-2">
                         <div class="form-group">
                             <label for="add-unit" class="form-label">Satuan *</label>
                             <input type="text" name="unit" id="add-unit" class="form-input form-input-plain"
@@ -123,7 +122,7 @@ foreach ($items as $it) {
                         </div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                    <div class="form-row-2">
                         <div class="form-group">
                             <label for="add-stock" class="form-label">Stok Awal *</label>
                             <input type="number" name="stock_qty" id="add-stock" class="form-input form-input-plain"
@@ -138,7 +137,7 @@ foreach ($items as $it) {
                         </div>
                     </div>
 
-                    <button type="submit" class="btn-primary" style="margin-top: 0.5rem;">
+                    <button type="submit" class="btn-primary">
                         <i class="fa-solid fa-floppy-disk"></i> Simpan Produk Baru
                     </button>
                 </form>
@@ -148,7 +147,7 @@ foreach ($items as $it) {
 
         <!-- Daftar Produk -->
         <section class="card">
-            <div class="card-header" style="gap: 1rem; flex-wrap: wrap;">
+            <div class="card-header">
                 <h2 class="card-title"><i class="fa-solid fa-list"></i> Daftar Master Produk</h2>
                 <div class="input-container" style="width: 240px;">
                     <i class="fa-solid fa-magnifying-glass input-icon"></i>
@@ -165,14 +164,14 @@ foreach ($items as $it) {
                             <th>Stok</th>
                             <th>Status</th>
                             <?php if ($isAdmin): ?>
-                            <th style="text-align: right;">Aksi</th>
+                            <th class="cell-right">Aksi</th>
                             <?php endif; ?>
                         </tr>
                     </thead>
                     <tbody>
                         <?php if (empty($items)): ?>
                             <tr>
-                                <td colspan="<?= $isAdmin ? 6 : 5 ?>" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                                <td colspan="<?= $isAdmin ? 6 : 5 ?>" class="cell-empty">
                                     Belum ada produk terdaftar.
                                 </td>
                             </tr>
@@ -183,10 +182,10 @@ foreach ($items as $it) {
                                     $low = !$out && $it->isLowStock();
                                 ?>
                                 <tr data-search="<?= htmlspecialchars(strtolower($it->getItemCode() . ' ' . $it->getItemName())) ?>">
-                                    <td><strong><?= htmlspecialchars($it->getItemCode()) ?></strong></td>
+                                    <td><span class="id-chip"><?= htmlspecialchars($it->getItemCode()) ?></span></td>
                                     <td>
-                                        <div style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($it->getItemName()) ?></div>
-                                        <small style="color: var(--text-muted);">Satuan: <?= htmlspecialchars($it->getUnit()) ?> &bull; Min: <?= $it->getMinStock() ?></small>
+                                        <div class="cell-strong"><?= htmlspecialchars($it->getItemName()) ?></div>
+                                        <small class="table-note">Satuan: <?= htmlspecialchars($it->getUnit()) ?> &bull; Min: <?= $it->getMinStock() ?></small>
                                     </td>
                                     <td>Rp <?= number_format($it->getUnitPrice(), 0, ',', '.') ?></td>
                                     <td><strong><?= $it->getStockQty() ?></strong> <?= htmlspecialchars($it->getUnit()) ?></td>
@@ -200,7 +199,7 @@ foreach ($items as $it) {
                                         <?php endif; ?>
                                     </td>
                                     <?php if ($isAdmin): ?>
-                                    <td style="text-align: right; white-space: nowrap;">
+                                    <td class="cell-right">
                                         <button type="button" class="btn-mini btn-mini-green"
                                             onclick='openStockModal(<?= json_encode($it->toArray(), JSON_HEX_APOS | JSON_HEX_QUOT) ?>)'
                                             title="Restock / Penyesuaian Stok">
@@ -229,10 +228,10 @@ foreach ($items as $it) {
     </div>
 
     <!-- Riwayat Mutasi Stok (Stock Logs) -->
-    <section class="card" style="margin-top: 1.5rem;">
+    <section class="card section-gap">
         <div class="card-header">
             <h2 class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Audit Riwayat Mutasi Stok Terbaru</h2>
-            <span style="font-size: 0.8rem; color: var(--text-muted);">15 Aktivitas Terakhir</span>
+            <span class="pill-count">15 Aktivitas Terakhir</span>
         </div>
         <div class="table-responsive">
             <table class="pos-table">
@@ -249,7 +248,7 @@ foreach ($items as $it) {
                 <tbody>
                     <?php if (empty($stockLogs)): ?>
                         <tr>
-                            <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">
+                            <td colspan="6" class="cell-empty">
                                 Belum ada log mutasi stok tercatat.
                             </td>
                         </tr>
@@ -257,7 +256,7 @@ foreach ($items as $it) {
                         <?php foreach ($stockLogs as $log): ?>
                             <tr>
                                 <td><?= htmlspecialchars($log->getCreatedAt() ?? '-') ?></td>
-                                <td><strong><?= htmlspecialchars($log->getItemCode()) ?></strong></td>
+                                <td><span class="id-chip"><?= htmlspecialchars($log->getItemCode()) ?></span></td>
                                 <td>
                                     <span class="stock-tag <?= $log->getType() === 'SALE' ? 'stock-low' : ($log->getType() === 'RESTOCK' ? 'stock-ok' : 'badge-cashier') ?>">
                                         <?= htmlspecialchars($log->getType()) ?>
@@ -280,8 +279,8 @@ foreach ($items as $it) {
 <?php if ($isAdmin): ?>
 <!-- Modal Edit Produk -->
 <div id="edit-item-modal" class="modal-backdrop" style="display: none;">
-    <div class="modal-card" style="text-align: left; max-width: 460px;">
-        <h2 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem;">Edit Data Produk</h2>
+    <div class="modal-card modal-card-left" style="max-width: 460px;">
+        <div class="modal-head"><h2 class="modal-title">Edit Data Produk</h2></div>
         <form action="/items/update" method="POST" autocomplete="off">
             <div class="form-group">
                 <label class="form-label">Kode Produk</label>
@@ -291,7 +290,7 @@ foreach ($items as $it) {
                 <label class="form-label">Nama Produk *</label>
                 <input type="text" name="item_name" id="edit-item-name" class="form-input form-input-plain" maxlength="150" required>
             </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="form-row-2">
                 <div class="form-group">
                     <label class="form-label">Satuan *</label>
                     <input type="text" name="unit" id="edit-unit" class="form-input form-input-plain" maxlength="30" required>
@@ -305,7 +304,7 @@ foreach ($items as $it) {
                 <label class="form-label">Batas Min. Stok *</label>
                 <input type="number" name="min_stock" id="edit-min-stock" class="form-input form-input-plain" min="0" step="1" required>
             </div>
-            <div style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+            <div class="form-actions">
                 <button type="submit" class="btn-primary">Simpan Perubahan</button>
                 <button type="button" class="btn-outline" onclick="document.getElementById('edit-item-modal').style.display='none'">Batal</button>
             </div>
@@ -315,9 +314,9 @@ foreach ($items as $it) {
 
 <!-- Modal Penyesuaian Stok -->
 <div id="stock-modal" class="modal-backdrop" style="display: none;">
-    <div class="modal-card" style="text-align: left; max-width: 440px;">
-        <h2 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 0.35rem;">Penyesuaian / Restock Barang</h2>
-        <p id="stock-modal-sub" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;"></p>
+    <div class="modal-card modal-card-left" style="max-width: 440px;">
+        <div class="modal-head"><h2 class="modal-title">Penyesuaian / Restock Barang</h2></div>
+        <p id="stock-modal-sub" class="modal-sub"></p>
         <form action="/items/adjust-stock" method="POST" autocomplete="off">
             <input type="hidden" name="item_code" id="stock-item-code">
             <div class="form-group">
@@ -335,7 +334,7 @@ foreach ($items as $it) {
                 <label class="form-label">No. Referensi / Keterangan</label>
                 <input type="text" name="reference_id" class="form-input form-input-plain" maxlength="50" placeholder="Contoh: PO-20261201 atau Opname" value="RESTOCK-ADMIN">
             </div>
-            <div style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+            <div class="form-actions">
                 <button type="submit" class="btn-primary">Proses Mutasi Stok</button>
                 <button type="button" class="btn-outline" onclick="document.getElementById('stock-modal').style.display='none'">Batal</button>
             </div>

@@ -18,7 +18,11 @@ $isLoggedIn = SessionManager::isLoggedIn();
     } catch (e) {}
     </script>
     <title><?= htmlspecialchars($pageTitle ?? 'SmartKasir POS') ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/ui-system.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -27,7 +31,7 @@ $isLoggedIn = SessionManager::isLoggedIn();
     $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 ?>
 <header class="navbar">
-    <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+    <div class="nav-left">
         <a href="/dashboard" class="nav-brand">
             <div class="nav-logo-badge">
                 <i class="fa-solid fa-cash-register"></i>
@@ -35,10 +39,10 @@ $isLoggedIn = SessionManager::isLoggedIn();
             <div class="nav-brand-text">Smart<span>Kasir</span></div>
         </a>
         <div class="nav-store-badge">
-            <i class="fa-solid fa-store" style="color: var(--primary);"></i>
+            <i class="fa-solid fa-store"></i>
             <span><?= htmlspecialchars($user['store_name']) ?></span>
         </div>
-        <nav style="display: flex; align-items: center; gap: 0.35rem; margin-left: 0.5rem;">
+        <nav class="nav-links" aria-label="Navigasi utama">
             <a href="/dashboard" class="nav-link-pill <?= $currentPath === '/dashboard' ? 'active' : '' ?>">
                 <i class="fa-solid fa-gauge"></i> Dashboard
             </a>
@@ -59,7 +63,7 @@ $isLoggedIn = SessionManager::isLoggedIn();
 
     <div class="nav-user-menu">
         <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Ganti mode warna">
-            <span class="theme-opt-light"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Mode Gelap</span></span>
+            <span class="theme-opt-light"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Mode Malam</span></span>
             <span class="theme-opt-dark"><i class="fa-solid fa-sun" aria-hidden="true"></i><span>Mode Terang</span></span>
         </button>
 
@@ -83,7 +87,7 @@ $isLoggedIn = SessionManager::isLoggedIn();
 </header>
 <?php else: ?>
 <button type="button" class="theme-toggle-btn theme-toggle-floating" id="theme-toggle" aria-label="Ganti mode warna">
-    <span class="theme-opt-light"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Mode Gelap</span></span>
+    <span class="theme-opt-light"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Mode Malam</span></span>
     <span class="theme-opt-dark"><i class="fa-solid fa-sun" aria-hidden="true"></i><span>Mode Terang</span></span>
 </button>
 <?php endif; ?>

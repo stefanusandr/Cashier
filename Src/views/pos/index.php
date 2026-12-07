@@ -2,19 +2,18 @@
 require_once __DIR__ . '/../layouts/header.php';
 ?>
 <main class="main-container pos-page">
-    <div class="page-head-bar">
-        <div>
-            <h1 style="font-size: 1.45rem; font-weight: 800; color: var(--text-main);">
-                <i class="fa-solid fa-cash-register" style="color: var(--primary);"></i> Layar Transaksi Kasir (POS)
-            </h1>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">
-                Pindai atau pilih barang belanja, atur kuantitas, lalu proses pembayaran tunai &amp; cetak struk PDF.
-            </p>
+    <header class="page-hero">
+        <div class="page-hero-main">
+            <span class="page-hero-icon"><i class="fa-solid fa-cash-register"></i></span>
+            <div>
+                <h1>Layar Transaksi Kasir (POS)</h1>
+                <p>Pindai atau pilih barang belanja, atur kuantitas, lalu proses pembayaran tunai &amp; cetak struk PDF.</p>
+            </div>
         </div>
-        <a href="/orders" class="btn-outline">
-            <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Transaksi
-        </a>
-    </div>
+        <div class="page-hero-actions">
+            <a href="/orders" class="btn-outline"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Transaksi</a>
+        </div>
+    </header>
 
     <div id="pos-alert-box" class="alert" style="display: none;" role="alert">
         <i id="pos-alert-icon" class="fa-solid fa-circle-exclamation"></i>
@@ -50,7 +49,7 @@ require_once __DIR__ . '/../layouts/header.php';
                         step="1"
                         title="Kuantitas awal"
                     >
-                    <button type="submit" class="btn-primary" style="width: auto; padding: 0.8rem 1.25rem;" id="btn-add-barcode">
+                    <button type="submit" class="btn-primary btn-auto" style="padding: 0.7rem 1.2rem; font-size: 0.88rem;" id="btn-add-barcode">
                         <i class="fa-solid fa-plus"></i> Tambah
                     </button>
                 </form>
@@ -111,7 +110,7 @@ require_once __DIR__ . '/../layouts/header.php';
                     </thead>
                     <tbody id="cart-tbody">
                         <tr id="cart-empty-row">
-                            <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 2.25rem 1rem;">
+                            <td colspan="4" class="cell-empty">
                                 <i class="fa-solid fa-basket-shopping" style="font-size: 1.5rem; margin-bottom: 0.4rem; display: block; opacity: 0.5;"></i>
                                 Keranjang belanja masih kosong.
                             </td>
@@ -192,7 +191,7 @@ require_once __DIR__ . '/../layouts/header.php';
         <div class="modal-success-icon">
             <i class="fa-solid fa-circle-check"></i>
         </div>
-        <h2 style="font-size: 1.3rem; font-weight: 800; color: var(--text-main);">Transaksi Berhasil!</h2>
+        <h2 class="modal-title" style="font-size: 1.3rem;">Transaksi Berhasil!</h2>
         <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.25rem;" id="modal-order-id"></p>
 
         <div class="modal-summary">
@@ -201,7 +200,7 @@ require_once __DIR__ . '/../layouts/header.php';
             <div class="modal-change-row"><span>Kembalian</span><strong id="modal-change">Rp 0</strong></div>
         </div>
 
-        <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
+        <div class="form-actions" style="margin-top: 1.25rem;">
             <a href="#" id="modal-pdf-link" target="_blank" class="btn-primary" style="text-decoration: none;">
                 <i class="fa-solid fa-file-pdf"></i> Lihat / Cetak Struk PDF
             </a>
@@ -414,7 +413,7 @@ function renderCart() {
     if (cart.length === 0) {
         tbody.innerHTML = `
             <tr id="cart-empty-row">
-                <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 2.25rem 1rem;">
+                <td colspan="4" class="cell-empty">
                     <i class="fa-solid fa-basket-shopping" style="font-size: 1.5rem; margin-bottom: 0.4rem; display: block; opacity: 0.5;"></i>
                     Keranjang belanja masih kosong.
                 </td>
