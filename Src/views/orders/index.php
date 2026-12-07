@@ -149,11 +149,18 @@ require_once __DIR__ . '/../layouts/header.php';
 </div>
 
 <script>
+function escapeHtml(str) {
+    return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
 async function showOrderDetail(orderId) {
     try {
         const res = await fetch('/orders/detail?order_id=' + encodeURIComponent(orderId));
         const data = await res.json();
-        if (!data.success) return;
+        if (!res.ok || !data.success) {
+            alert(data.message || 'Gagal memuat detail transaksi.');
+            return;
+        }
 
         const ord = data.order;
         document.getElementById('od-title').textContent = 'Detail ' + ord.order_id;
@@ -165,9 +172,9 @@ async function showOrderDetail(orderId) {
             const name = it.item ? it.item.item_name : it.item_code;
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td>${name} <small style="color: var(--text-muted);">(${it.item_code})</small></td>
-                <td style="text-align: center;">${it.quantity}</td>
-                <td style="text-align: right; font-weight: 700;">Rp ${Math.round(it.subtotal).toLocaleString('id-ID')}</td>
+                <td>${escapeHtml(name)} <small style="color: var(--text-muted);">(${escapeHtml(it.item_code)})</small></td>
+                <td style="text-align: center;">${Number(it.quantity) || 0}</td>
+                <td style="text-align: right; font-weight: 700;">Rp ${Math.round(Number(it.subtotal) || 0).toLocaleString('id-ID')}</td>
             `;
             tbody.appendChild(tr);
         });

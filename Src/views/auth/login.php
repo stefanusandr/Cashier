@@ -22,7 +22,7 @@ require_once __DIR__ . '/../layouts/header.php';
             </div>
         <?php endif; ?>
 
-        <form action="/login" method="POST" id="form-login" autocomplete="off">
+        <form action="/login" method="POST" id="form-login" autocomplete="off" novalidate>
             <div class="form-group">
                 <label for="username" class="form-label">Username Pengguna</label>
                 <div class="input-container">

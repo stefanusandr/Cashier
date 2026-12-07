@@ -192,4 +192,10 @@ class Order
         }
         return $results;
     }
+
+    public static function countAll(): int
+    {
+        $pdo = Database::getConnection();
+        return (int)$pdo->query("SELECT COUNT(*) FROM orders")->fetchColumn();
+    }
 }

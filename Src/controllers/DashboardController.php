@@ -40,7 +40,7 @@ class DashboardController
         }
 
         $orders = Order::getAll(5);
-        $orderCount = count($orders);
+        $orderCount = Order::countAll();
 
         $activeDriver = Database::getActiveDriver();
 

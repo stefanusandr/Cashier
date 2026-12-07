@@ -88,11 +88,11 @@ INSERT INTO stores (store_id, store_name, address, phone) VALUES
 ON DUPLICATE KEY UPDATE store_name=VALUES(store_name);
 
 INSERT INTO users (user_id, store_id, username, password_hash, full_name, role) VALUES
-(1, 'TK001', 'stefanus_admin', '$2y$10$wTqKjUvgWd862fU25uTqB.R3X9z7aM0Yq0N7bHh4f9.p2Q8u9K5K2', 'Stefanus Andri Hendrawan', 'ADMIN'),
-(2, 'TK001', 'fatih_kasir', '$2y$10$f6fH8P2o7I1uQv1p6C0Cg.e8eL3L1x2m4B9z6r2U5c8a0Q9w4L7jG', 'Fatih Khairu Alfifajri', 'CASHIER'),
-(3, 'TK002', 'irham_kasir', '$2y$10$f6fH8P2o7I1uQv1p6C0Cg.e8eL3L1x2m4B9z6r2U5c8a0Q9w4L7jG', 'Irham Maulana A.', 'CASHIER'),
-(4, 'TK003', 'alif_kasir', '$2y$10$f6fH8P2o7I1uQv1p6C0Cg.e8eL3L1x2m4B9z6r2U5c8a0Q9w4L7jG', 'Alif Lutfan A.', 'CASHIER'),
-(5, 'TK004', 'jevico_kasir', '$2y$10$f6fH8P2o7I1uQv1p6C0Cg.e8eL3L1x2m4B9z6r2U5c8a0Q9w4L7jG', 'Jevico Royvaldo F', 'CASHIER')
+(1, 'TK001', 'stefanus_admin', '$2y$10$6UGP5OS0meSuPj31zOSfqu/uIaisZs5JlaDIndDiu3L8CW2AGUoEm', 'Stefanus Andri Hendrawan', 'ADMIN'),
+(2, 'TK001', 'fatih_kasir', '$2y$10$UcrQkBRHH9hDTQ2a5HYo0ebFaUL.pX4C5tCM4DjwFld0y/JdnDYG6', 'Fatih Khairu Alfifajri', 'CASHIER'),
+(3, 'TK002', 'irham_kasir', '$2y$10$UcrQkBRHH9hDTQ2a5HYo0ebFaUL.pX4C5tCM4DjwFld0y/JdnDYG6', 'Irham Maulana A.', 'CASHIER'),
+(4, 'TK003', 'alif_kasir', '$2y$10$UcrQkBRHH9hDTQ2a5HYo0ebFaUL.pX4C5tCM4DjwFld0y/JdnDYG6', 'Alif Lutfan A.', 'CASHIER'),
+(5, 'TK004', 'jevico_kasir', '$2y$10$UcrQkBRHH9hDTQ2a5HYo0ebFaUL.pX4C5tCM4DjwFld0y/JdnDYG6', 'Jevico Royvaldo F', 'CASHIER')
 ON DUPLICATE KEY UPDATE username=VALUES(username);
 
 INSERT INTO items (item_code, item_name, unit, unit_price, min_stock, stock_qty) VALUES

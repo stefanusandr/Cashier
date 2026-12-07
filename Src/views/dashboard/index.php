@@ -155,11 +155,6 @@ require_once __DIR__ . '/../layouts/header.php';
                             <small>Prediksi Restock, Jam Sibuk &amp; Asisten AI</small>
                         </div>
                     </a>
-
-                    <div class="note-box">
-                        <strong><i class="fa-solid fa-circle-check"></i> Status Progres (Minggu 11)</strong>
-                        <p>Sprint 1 (Auth), Week 9 (Defensive Coding), Sprint 2 (POS &amp; Struk PDF), dan fitur Master Data Produk serta Riwayat Transaksi (Minggu 11) telah aktif dan terintegrasi.</p>
-                    </div>
                 </div>
             </div>
         </section>
