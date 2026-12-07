@@ -59,7 +59,7 @@ $isLoggedIn = SessionManager::isLoggedIn();
 
     <div class="nav-user-menu">
         <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Ganti mode warna">
-            <span class="theme-opt-light"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Mode Malam</span></span>
+            <span class="theme-opt-light"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Mode Gelap</span></span>
             <span class="theme-opt-dark"><i class="fa-solid fa-sun" aria-hidden="true"></i><span>Mode Terang</span></span>
         </button>
 
@@ -83,7 +83,7 @@ $isLoggedIn = SessionManager::isLoggedIn();
 </header>
 <?php else: ?>
 <button type="button" class="theme-toggle-btn theme-toggle-floating" id="theme-toggle" aria-label="Ganti mode warna">
-    <span class="theme-opt-light"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Mode Malam</span></span>
+    <span class="theme-opt-light"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Mode Gelap</span></span>
     <span class="theme-opt-dark"><i class="fa-solid fa-sun" aria-hidden="true"></i><span>Mode Terang</span></span>
 </button>
 <?php endif; ?>
