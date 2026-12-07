@@ -15,7 +15,7 @@ foreach ($items as $it) {
 <main class="main-container">
     <div class="page-head-bar">
         <div>
-            <h1 style="font-size: 1.45rem; font-weight: 800; color: #0f172a;">
+            <h1 style="font-size: 1.45rem; font-weight: 800; color: var(--text-main);">
                 <i class="fa-solid fa-boxes-stacked" style="color: var(--primary);"></i> Manajemen Produk &amp; Stok
             </h1>
             <p style="font-size: 0.85rem; color: var(--text-muted);">
@@ -50,7 +50,7 @@ foreach ($items as $it) {
                     (prioritas: <strong><?= htmlspecialchars($aiUrgent[0]['item_name']) ?></strong> &mdash; <?= htmlspecialchars($aiUrgent[0]['reason']) ?>).
                 </span>
             </div>
-            <a href="/ai" style="font-weight: 700; color: #92400e; text-decoration: underline; font-size: 0.82rem;">Lihat Semua Prediksi AI &rarr;</a>
+            <a href="/ai" style="font-weight: 700; color: var(--warning-text); text-decoration: underline; font-size: 0.82rem;">Lihat Semua Prediksi AI &rarr;</a>
         </div>
     <?php endif; ?>
 
@@ -71,7 +71,7 @@ foreach ($items as $it) {
             </div>
         </div>
         <div class="metric-card">
-            <div class="metric-icon-box" style="background: #fee2e2; color: #dc2626;"><i class="fa-solid fa-ban"></i></div>
+            <div class="metric-icon-box" style="background: var(--danger-light); color: var(--danger);"><i class="fa-solid fa-ban"></i></div>
             <div>
                 <div class="metric-val"><?= $outOfStockCount ?></div>
                 <div class="metric-label">Stok Kosong / Habis</div>
@@ -185,7 +185,7 @@ foreach ($items as $it) {
                                 <tr data-search="<?= htmlspecialchars(strtolower($it->getItemCode() . ' ' . $it->getItemName())) ?>">
                                     <td><strong><?= htmlspecialchars($it->getItemCode()) ?></strong></td>
                                     <td>
-                                        <div style="font-weight: 600; color: #0f172a;"><?= htmlspecialchars($it->getItemName()) ?></div>
+                                        <div style="font-weight: 600; color: var(--text-main);"><?= htmlspecialchars($it->getItemName()) ?></div>
                                         <small style="color: var(--text-muted);">Satuan: <?= htmlspecialchars($it->getUnit()) ?> &bull; Min: <?= $it->getMinStock() ?></small>
                                     </td>
                                     <td>Rp <?= number_format($it->getUnitPrice(), 0, ',', '.') ?></td>
@@ -263,7 +263,7 @@ foreach ($items as $it) {
                                         <?= htmlspecialchars($log->getType()) ?>
                                     </span>
                                 </td>
-                                <td style="font-weight: 700; color: <?= $log->getChangeQty() >= 0 ? '#059669' : '#dc2626' ?>;">
+                                <td style="font-weight: 700; color: <?= $log->getChangeQty() >= 0 ? 'var(--icon-green-fg)' : 'var(--danger)' ?>;">
                                     <?= $log->getChangeQty() >= 0 ? '+' . $log->getChangeQty() : $log->getChangeQty() ?>
                                 </td>
                                 <td><?= $log->getPreviousStock() ?> &rarr; <strong><?= $log->getCurrentStock() ?></strong></td>
@@ -285,7 +285,7 @@ foreach ($items as $it) {
         <form action="/items/update" method="POST" autocomplete="off">
             <div class="form-group">
                 <label class="form-label">Kode Produk</label>
-                <input type="text" name="item_code" id="edit-item-code" class="form-input form-input-plain" readonly style="background: #e2e8f0;">
+                <input type="text" name="item_code" id="edit-item-code" class="form-input form-input-plain" readonly style="background: var(--surface-muted);">
             </div>
             <div class="form-group">
                 <label class="form-label">Nama Produk *</label>

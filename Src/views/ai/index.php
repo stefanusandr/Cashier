@@ -4,7 +4,7 @@ require_once __DIR__ . '/../layouts/header.php';
 <main class="main-container">
     <div class="page-head-bar">
         <div>
-            <h1 style="font-size: 1.45rem; font-weight: 800; color: #0f172a;">
+            <h1 style="font-size: 1.45rem; font-weight: 800; color: var(--text-main);">
                 <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--primary);"></i> SmartKasir AI Insights &amp; Asisten
             </h1>
             <p style="font-size: 0.85rem; color: var(--text-muted);">
@@ -42,7 +42,7 @@ require_once __DIR__ . '/../layouts/header.php';
             </div>
         </div>
         <div class="metric-card">
-            <div class="metric-icon-box" style="background: #fee2e2; color: #dc2626;"><i class="fa-solid fa-fire"></i></div>
+            <div class="metric-icon-box" style="background: var(--danger-light); color: var(--danger);"><i class="fa-solid fa-fire"></i></div>
             <div>
                 <div class="metric-val"><?= $insights['critical_count'] ?></div>
                 <div class="metric-label">Produk Stok Kritis (AI)</div>
@@ -174,7 +174,7 @@ require_once __DIR__ . '/../layouts/header.php';
                                     <span style="color: var(--text-muted);">Cukup</span>
                                 <?php endif; ?>
                             </td>
-                            <td style="font-size: 0.8rem; color: #334155;"><?= htmlspecialchars($fc['reason']) ?></td>
+                            <td style="font-size: 0.8rem; color: var(--text-secondary);"><?= htmlspecialchars($fc['reason']) ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

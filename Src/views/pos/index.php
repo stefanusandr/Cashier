@@ -4,7 +4,7 @@ require_once __DIR__ . '/../layouts/header.php';
 <main class="main-container pos-page">
     <div class="page-head-bar">
         <div>
-            <h1 style="font-size: 1.45rem; font-weight: 800; color: #0f172a;">
+            <h1 style="font-size: 1.45rem; font-weight: 800; color: var(--text-main);">
                 <i class="fa-solid fa-cash-register" style="color: var(--primary);"></i> Layar Transaksi Kasir (POS)
             </h1>
             <p style="font-size: 0.85rem; color: var(--text-muted);">
@@ -192,7 +192,7 @@ require_once __DIR__ . '/../layouts/header.php';
         <div class="modal-success-icon">
             <i class="fa-solid fa-circle-check"></i>
         </div>
-        <h2 style="font-size: 1.3rem; font-weight: 800; color: #0f172a;">Transaksi Berhasil!</h2>
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: var(--text-main);">Transaksi Berhasil!</h2>
         <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.25rem;" id="modal-order-id"></p>
 
         <div class="modal-summary">
@@ -425,7 +425,7 @@ function renderCart() {
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td>
-                    <div style="font-weight: 700; color: #0f172a;">${escapeHtml(item.item_name)}</div>
+                    <div style="font-weight: 700; color: var(--text-main);">${escapeHtml(item.item_name)}</div>
                     <small style="color: var(--text-muted);">${escapeHtml(item.item_code)} &bull; ${formatRp(item.unit_price)}</small>
                 </td>
                 <td style="text-align: center;">

@@ -118,7 +118,7 @@ require_once __DIR__ . '/../layouts/header.php';
             <div class="card-body">
                 <div class="action-grid">
                     <a href="/pos" class="action-btn">
-                        <div class="action-icon" style="color: #059669;">
+                        <div class="action-icon" style="color: var(--icon-green-fg);">
                             <i class="fa-solid fa-cart-shopping"></i>
                         </div>
                         <div>
@@ -128,7 +128,7 @@ require_once __DIR__ . '/../layouts/header.php';
                     </a>
 
                     <a href="/items" class="action-btn">
-                        <div class="action-icon" style="color: #2563eb;">
+                        <div class="action-icon" style="color: var(--icon-blue-fg);">
                             <i class="fa-solid fa-boxes-stacked"></i>
                         </div>
                         <div>
@@ -138,7 +138,7 @@ require_once __DIR__ . '/../layouts/header.php';
                     </a>
 
                     <a href="/orders" class="action-btn">
-                        <div class="action-icon" style="color: #7c3aed;">
+                        <div class="action-icon" style="color: var(--icon-purple-fg);">
                             <i class="fa-solid fa-clock-rotate-left"></i>
                         </div>
                         <div>
@@ -148,7 +148,7 @@ require_once __DIR__ . '/../layouts/header.php';
                     </a>
 
                     <a href="/ai" class="action-btn">
-                        <div class="action-icon" style="color: #4f46e5;">
+                        <div class="action-icon" style="color: var(--primary);">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
                         </div>
                         <div>
@@ -157,8 +157,8 @@ require_once __DIR__ . '/../layouts/header.php';
                         </div>
                     </a>
 
-                    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; padding: 1rem; border-radius: var(--radius-sm); font-size: 0.8rem; color: #065f46; margin-top: 0.5rem;">
-                        <strong><i class="fa-solid fa-circle-check" style="color: #10b981;"></i> Status Progres (Minggu 11):</strong>
+                    <div style="background: var(--success-light); border: 1px solid var(--success-border); padding: 1rem; border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--success-text); margin-top: 0.5rem;">
+                        <strong><i class="fa-solid fa-circle-check" style="color: var(--success);"></i> Status Progres (Minggu 11):</strong>
                         <p style="margin-top: 0.25rem;">Sprint 1 (Auth), Week 9 (Defensive Coding), Sprint 2 (POS &amp; Struk PDF), dan fitur Master Data Produk serta Riwayat Transaksi (Minggu 11) telah aktif dan terintegrasi.</p>
                     </div>
                 </div>

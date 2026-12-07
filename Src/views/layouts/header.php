@@ -8,6 +8,15 @@ $isLoggedIn = SessionManager::isLoggedIn();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+    try {
+        var savedScheme = localStorage.getItem('color-scheme');
+        if (savedScheme === 'light' || savedScheme === 'dark') {
+            document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        }
+    } catch (e) {}
+    </script>
     <title><?= htmlspecialchars($pageTitle ?? 'SmartKasir POS') ?></title>
     <link rel="stylesheet" href="/assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -49,6 +58,11 @@ $isLoggedIn = SessionManager::isLoggedIn();
     </div>
 
     <div class="nav-user-menu">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Ganti mode warna">
+            <span class="theme-opt-light"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Mode Malam</span></span>
+            <span class="theme-opt-dark"><i class="fa-solid fa-sun" aria-hidden="true"></i><span>Mode Terang</span></span>
+        </button>
+
         <div class="user-profile-pill">
             <div class="user-avatar">
                 <?= strtoupper(substr($user['full_name'], 0, 1)) ?>
@@ -67,4 +81,9 @@ $isLoggedIn = SessionManager::isLoggedIn();
         </a>
     </div>
 </header>
+<?php else: ?>
+<button type="button" class="theme-toggle-btn theme-toggle-floating" id="theme-toggle" aria-label="Ganti mode warna">
+    <span class="theme-opt-light"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Mode Malam</span></span>
+    <span class="theme-opt-dark"><i class="fa-solid fa-sun" aria-hidden="true"></i><span>Mode Terang</span></span>
+</button>
 <?php endif; ?>

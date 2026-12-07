@@ -4,7 +4,7 @@ require_once __DIR__ . '/../layouts/header.php';
 <main class="main-container">
     <div class="page-head-bar">
         <div>
-            <h1 style="font-size: 1.45rem; font-weight: 800; color: #0f172a;">
+            <h1 style="font-size: 1.45rem; font-weight: 800; color: var(--text-main);">
                 <i class="fa-solid fa-clock-rotate-left" style="color: var(--primary);"></i> Riwayat Transaksi &amp; Rekap Omzet
             </h1>
             <p style="font-size: 0.85rem; color: var(--text-muted);">
